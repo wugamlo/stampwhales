@@ -277,7 +277,7 @@ b {
   border-top: 2px solid;
 }
 #about p {
-  max-width: 710px;
+  max-width: none;
   margin: 12px 0 24px;
 }
 #about a {
@@ -382,7 +382,7 @@ code {
 #details {
   width: min(90%, 1180px);
   margin: 0 auto 60px;
-  text-align: center;
+  text-align: left;
 }
 #details p {
   max-width: none;
