@@ -124,6 +124,27 @@
         </button>
       </div>
     </section>
+    <section id="details" aria-labelledby="details-title">
+      <h2 id="details-title">Asset Details</h2>
+      <p>
+        The original collection listed no prices. Check XChain for current
+        dispenser information.
+      </p>
+      <table aria-labelledby="details-title">
+        <thead>
+          <tr>
+            <th scope="col">Image</th>
+            <th scope="col">Whale name</th>
+            <th scope="col">Stamp #</th>
+            <th scope="col">Supply</th>
+            <th scope="col">Price (BTC)</th>
+            <th scope="col">Asset ID</th>
+            <th scope="col">Explorer</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
     <section id="about">
       <h2>About StampWhales</h2>
       <p>
@@ -150,6 +171,36 @@
       sort = document.querySelector("select"),
       modal = document.querySelector("dialog");
     const value = (el, tag) => el.querySelector(tag).textContent;
+    const body = document.querySelector("#details tbody");
+    const headers = document.querySelectorAll("#details thead th");
+    function renderDetails() {
+      body.replaceChildren();
+      for (const card of grid.children) {
+        const row = body.insertRow();
+        const image = new Image(48, 48);
+        image.src = card.dataset.original;
+        image.alt = "";
+        const link = document.createElement("a");
+        link.href = "https://xchain.io/asset/" + card.dataset.id;
+        link.textContent = "XChain ↗";
+        const name = value(card, "b");
+        link.setAttribute("aria-label", name + " on XChain");
+        [
+          image,
+          name,
+          value(card, "small").slice(1),
+          value(card, ".qty").split(" ")[1],
+          "—",
+          card.dataset.id,
+          link,
+        ].forEach((item, index) => {
+          const cell = row.insertCell();
+          cell.dataset.label = headers[index].textContent;
+          cell.append(item);
+        });
+      }
+    }
+    renderDetails();
     sort.onchange = () => {
       const key = (c) =>
         [
@@ -163,6 +214,7 @@
           .slice()
           .sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0)),
       );
+      renderDetails();
     };
     for (const c of cards)
       c.onclick = () => {
